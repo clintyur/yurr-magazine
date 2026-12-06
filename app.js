@@ -112,12 +112,21 @@
     app.innerHTML = `
       <section class="about">
         <h1>covering cool people doing cool sh<b>*</b>t.</h1>
-        <p>yurr magazine. is a digital magazine about the artists, designers, skaters, producers and creators building something on their own terms. Every issue is one person: a cover, an interview, and the fits.</p>
+        <div class="story">
+          <p class="date">may 25th, 2026</p>
+          <p>I was high as f*ck that night, and I thought to myself as I was scrolling on Instagram,</p>
+          <p class="ask">"Why is there not a magazine that covers people doing cool sh*t?"</p>
+          <p>That's a pretty dumb and broad question, because obviously there's a billion magazines who do that. But I feel like they're overlooking so many people that are doing cool sh*t that needs to be shown and spoken about.</p>
+          <p>That's when it came to me. If you want something done right, you have to do that sh*t yourself.</p>
+          <p>Here we are now.</p>
+          <p class="sign">yurr magazine. a collection of cool people doing cool sh*t.</p>
+        </div>
         <div class="stats">
           <div><b>${ISSUES.length}</b><span>interviews</span></div>
           <div><b>${pages}</b><span>pages</span></div>
           <div><b>${VOLS.length}</b><span>volumes</span></div>
         </div>
+        <p class="who">who should we interview? <a href="https://www.instagram.com/yurrmagazine/" target="_blank" rel="noopener">dm @yurrmagazine</a></p>
       </section>`;
   }
 

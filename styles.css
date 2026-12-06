@@ -99,6 +99,13 @@ main { flex: 1; }
 .about h1 { font-weight: 300; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.15; }
 .about h1 b { font-weight: 300; color: var(--orange); }
 .about p { font-size: 15px; line-height: 1.65; color: var(--soft); margin: 26px auto 0; max-width: 46ch; }
+.about .story { text-align: left; max-width: 56ch; margin: 54px auto 0; }
+.about .story p { color: var(--ink); max-width: none; margin: 18px 0 0; }
+.about .story .date { font-size: 12px; color: var(--soft); text-transform: lowercase; margin: 0; }
+.about .story .ask { color: var(--orange); font-size: clamp(18px, 2vw, 22px); line-height: 1.4; margin: 22px 0 6px; }
+.about .story .sign { color: var(--soft); margin-top: 26px; }
+.about .who { margin-top: 54px; }
+.about .who a { color: var(--orange); white-space: nowrap; }
 .about .stats { display: flex; justify-content: center; gap: clamp(30px, 7vw, 80px); margin-top: 54px; }
 .about .stats b { display: block; font-weight: 300; font-size: 44px; color: var(--ink); line-height: 1; }
 .about .stats span { font-size: 12px; color: var(--soft); }
