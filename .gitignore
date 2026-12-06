@@ -1,2 +1,6 @@
 .DS_Store
 __pycache__/
+tools/.ocr
+tools/.ocr_cache.json
+tools/.sources.json
+tools/.ocr_tmp/

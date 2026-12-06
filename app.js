@@ -21,7 +21,7 @@
         <section class="archive" aria-label="Volume ${v}">
           ${ISSUES.filter((i) => i.vol === v).map((i, k) => `
             <a class="tile" href="#/issue/${i.slug}">
-              <img src="${i.slides[0]}" alt="${esc(i.name)} — vol. ${v}, issue ${i.number}" ${vi > 0 || k > 9 ? 'loading="lazy"' : ""}>
+              <img src="${i.slides[0]}?v=${i.v}" alt="${esc(i.name)} — vol. ${v}, issue ${i.number}" ${vi > 0 || k > 9 ? 'loading="lazy"' : ""}>
               <span class="cap"><span>${esc(i.name.toLowerCase())}</span><span>${i.number}</span></span>
             </a>`).join("")}
         </section>`).join("")}`;
@@ -33,6 +33,7 @@
     const i = ISSUES[idx];
     const newer = ISSUES[idx - 1], older = ISSUES[idx + 1];
     const n = i.slides.length;
+    const qa = (window.YURR_TEXT || {})[i.slug] || [];
     app.innerHTML = `
       <article class="issue">
         <a class="back" href="#/">← issues</a>
@@ -41,27 +42,44 @@
         <p class="blurb">${esc(i.tagline)}</p>
         <div class="viewer">
           <div class="frame" role="button" tabindex="0" aria-label="Next slide">
-            ${i.slides.map((s, k) => `<img src="${s}" alt="${esc(i.name)} — page ${k + 1} of ${n}" ${k > 1 ? 'loading="lazy"' : ""}>`).join("")}
+            ${i.slides.map((s, k) => s.endsWith(".mp4")
+              ? `<video src="${s}?v=${i.v}" poster="${s.replace(/\.mp4$/, ".jpg")}?v=${i.v}" muted loop playsinline preload="none" aria-label="${esc(i.name)} — page ${k + 1} of ${n} (video)"></video>`
+              : `<img src="${s}?v=${i.v}" alt="${esc(i.name)} — page ${k + 1} of ${n}" ${k > 1 ? 'loading="lazy"' : ""}>`).join("")}
           </div>
           <div class="pager">
             <button class="prev" aria-label="Previous page">‹</button>
             <span class="pos"></span>
             <button class="next" aria-label="Next page">›</button>
           </div>
+          ${qa.length ? `<a class="readlink" href="#read" data-noroute>read the full interview ↓</a>` : ""}
         </div>
+        ${qa.length ? `
+        <section class="read" id="read">
+          <h2>the interview</h2>
+          ${qa.map((x) => `
+            <div class="qa">
+              <p class="q">${esc(x.q)}</p>
+              <p class="a">${esc(x.a)}</p>
+            </div>`).join("")}
+        </section>` : ""}
         <nav class="nextissue">
           ${older ? `<a href="#/issue/${older.slug}">← vol. ${older.vol} · ${older.number}<b>${esc(older.name)}</b></a>` : "<span></span>"}
           ${newer ? `<a href="#/issue/${newer.slug}">vol. ${newer.vol} · ${newer.number} →<b>${esc(newer.name)}</b></a>` : `<a href="#/">all issues →<b>archive</b></a>`}
         </nav>
       </article>`;
 
-    const imgs = [...app.querySelectorAll(".frame img")];
+    const imgs = [...app.querySelectorAll(".frame > img, .frame > video")];
+    const rl = app.querySelector(".readlink");
+    if (rl) rl.onclick = (e) => { e.preventDefault(); document.getElementById("read").scrollIntoView({ behavior: "smooth" }); };
     const frame = app.querySelector(".frame"), pos = app.querySelector(".pos");
     const prev = app.querySelector(".prev"), next = app.querySelector(".next");
     let cur = 0;
     const show = (k) => {
       cur = Math.max(0, Math.min(n - 1, k));
-      imgs.forEach((im, j) => im.classList.toggle("on", j === cur));
+      imgs.forEach((im, j) => {
+        im.classList.toggle("on", j === cur);
+        if (im.tagName === "VIDEO") { if (j === cur) { im.preload = "auto"; im.play().catch(() => {}); } else im.pause(); }
+      });
       pos.textContent = `${pad(cur + 1)} / ${pad(n)}`;
       prev.disabled = cur === 0; next.disabled = cur === n - 1;
       const ahead = imgs[cur + 1]; if (ahead) ahead.loading = "eager";

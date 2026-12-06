@@ -25,7 +25,8 @@ window.YURR_ISSUES = [
    "issues/rio/14.jpg",
    "issues/rio/15.jpg",
    "issues/rio/16.jpg"
-  ]
+  ],
+  "v": "8743ea"
  },
  {
   "vol": "02",
@@ -51,7 +52,8 @@ window.YURR_ISSUES = [
    "issues/sara/12.jpg",
    "issues/sara/13.jpg",
    "issues/sara/14.jpg"
-  ]
+  ],
+  "v": "c999b"
  },
  {
   "vol": "02",
@@ -77,7 +79,8 @@ window.YURR_ISSUES = [
    "issues/harry/12.jpg",
    "issues/harry/13.jpg",
    "issues/harry/14.jpg"
-  ]
+  ],
+  "v": "b2f55"
  },
  {
   "vol": "02",
@@ -105,7 +108,8 @@ window.YURR_ISSUES = [
    "issues/drew/14.jpg",
    "issues/drew/15.jpg",
    "issues/drew/16.jpg"
-  ]
+  ],
+  "v": "2b607d"
  },
  {
   "vol": "02",
@@ -133,7 +137,8 @@ window.YURR_ISSUES = [
    "issues/armaan/14.jpg",
    "issues/armaan/15.jpg",
    "issues/armaan/16.jpg"
-  ]
+  ],
+  "v": "3a696c"
  },
  {
   "vol": "02",
@@ -161,7 +166,8 @@ window.YURR_ISSUES = [
    "issues/42/14.jpg",
    "issues/42/15.jpg",
    "issues/42/16.jpg"
-  ]
+  ],
+  "v": "3da17a"
  },
  {
   "vol": "02",
@@ -189,7 +195,8 @@ window.YURR_ISSUES = [
    "issues/jaden/14.jpg",
    "issues/jaden/15.jpg",
    "issues/jaden/16.jpg"
-  ]
+  ],
+  "v": "30ac5b"
  },
  {
   "vol": "02",
@@ -217,11 +224,12 @@ window.YURR_ISSUES = [
    "issues/aurel/14.jpg",
    "issues/aurel/15.jpg",
    "issues/aurel/16.jpg"
-  ]
+  ],
+  "v": "279f56"
  },
  {
   "vol": "02",
-  "number": "006",
+  "number": "007",
   "slug": "veda",
   "name": "Veda",
   "handle": "vedarth__",
@@ -243,7 +251,8 @@ window.YURR_ISSUES = [
    "issues/veda/12.jpg",
    "issues/veda/13.jpg",
    "issues/veda/14.jpg"
-  ]
+  ],
+  "v": "643544"
  },
  {
   "vol": "02",
@@ -269,7 +278,8 @@ window.YURR_ISSUES = [
    "issues/david/12.jpg",
    "issues/david/13.jpg",
    "issues/david/14.jpg"
-  ]
+  ],
+  "v": "25b698"
  },
  {
   "vol": "02",
@@ -297,7 +307,8 @@ window.YURR_ISSUES = [
    "issues/blazen/14.jpg",
    "issues/blazen/15.jpg",
    "issues/blazen/16.jpg"
-  ]
+  ],
+  "v": "31dc47"
  },
  {
   "vol": "02",
@@ -325,7 +336,8 @@ window.YURR_ISSUES = [
    "issues/mena/14.jpg",
    "issues/mena/15.jpg",
    "issues/mena/16.jpg"
-  ]
+  ],
+  "v": "9e8595"
  },
  {
   "vol": "02",
@@ -353,7 +365,365 @@ window.YURR_ISSUES = [
    "issues/trap/14.jpg",
    "issues/trap/15.jpg",
    "issues/trap/16.jpg"
-  ]
+  ],
+  "v": "414779"
+ },
+ {
+  "vol": "02",
+  "number": "018",
+  "slug": "jaren",
+  "name": "Jaren",
+  "handle": "ohthatsjuice__",
+  "posted": "2026-07-29",
+  "date": "July '26",
+  "tagline": "Small-town America's funniest export.",
+  "slides": [
+   "issues/jaren/01.jpg",
+   "issues/jaren/02.jpg",
+   "issues/jaren/03.jpg",
+   "issues/jaren/04.jpg",
+   "issues/jaren/05.jpg",
+   "issues/jaren/06.jpg",
+   "issues/jaren/07.jpg",
+   "issues/jaren/08.jpg",
+   "issues/jaren/09.jpg",
+   "issues/jaren/10.jpg",
+   "issues/jaren/11.jpg",
+   "issues/jaren/12.jpg",
+   "issues/jaren/13.jpg",
+   "issues/jaren/14.jpg",
+   "issues/jaren/15.jpg",
+   "issues/jaren/16.jpg"
+  ],
+  "v": "959b82"
+ },
+ {
+  "vol": "02",
+  "number": "017",
+  "slug": "amon",
+  "name": "Amon",
+  "handle": "amoninsta",
+  "posted": "2026-07-28",
+  "date": "July '26",
+  "tagline": "Never knowing what he wants to be — and calling it the reward.",
+  "slides": [
+   "issues/amon/01.jpg",
+   "issues/amon/02.jpg",
+   "issues/amon/03.jpg",
+   "issues/amon/04.jpg",
+   "issues/amon/05.jpg",
+   "issues/amon/06.jpg",
+   "issues/amon/07.jpg",
+   "issues/amon/08.jpg",
+   "issues/amon/09.jpg",
+   "issues/amon/10.jpg",
+   "issues/amon/11.jpg",
+   "issues/amon/12.jpg",
+   "issues/amon/13.jpg",
+   "issues/amon/14.jpg",
+   "issues/amon/15.jpg",
+   "issues/amon/16.jpg"
+  ],
+  "v": "9f4e7d"
+ },
+ {
+  "vol": "02",
+  "number": "010",
+  "slug": "jared",
+  "name": "Jared",
+  "handle": "jwesttttttttt",
+  "posted": "2026-06-27",
+  "date": "June '26",
+  "tagline": "Bringing back the good old days of the internet.",
+  "slides": [
+   "issues/jared/01.jpg",
+   "issues/jared/02.jpg",
+   "issues/jared/03.jpg",
+   "issues/jared/04.jpg",
+   "issues/jared/05.jpg",
+   "issues/jared/06.jpg",
+   "issues/jared/07.jpg",
+   "issues/jared/08.jpg",
+   "issues/jared/09.jpg",
+   "issues/jared/10.jpg",
+   "issues/jared/11.jpg",
+   "issues/jared/12.jpg",
+   "issues/jared/13.jpg",
+   "issues/jared/14.jpg",
+   "issues/jared/15.jpg",
+   "issues/jared/16.jpg"
+  ],
+  "v": "9e8722"
+ },
+ {
+  "vol": "02",
+  "number": "008",
+  "slug": "oliver",
+  "name": "Oliver",
+  "handle": "ollyybee",
+  "posted": "2026-06-25",
+  "date": "June '26",
+  "tagline": "Actor, creative director, and full-time menace out of Jersey.",
+  "slides": [
+   "issues/oliver/01.jpg",
+   "issues/oliver/02.jpg",
+   "issues/oliver/03.jpg",
+   "issues/oliver/04.jpg",
+   "issues/oliver/05.jpg",
+   "issues/oliver/06.jpg",
+   "issues/oliver/07.jpg",
+   "issues/oliver/08.jpg",
+   "issues/oliver/09.jpg",
+   "issues/oliver/10.jpg",
+   "issues/oliver/11.jpg",
+   "issues/oliver/12.jpg",
+   "issues/oliver/13.jpg",
+   "issues/oliver/14.jpg"
+  ],
+  "v": "65a1ee"
+ },
+ {
+  "vol": "02",
+  "number": "006",
+  "slug": "luv",
+  "name": "Luv",
+  "handle": "luvstruck",
+  "posted": "2026-06-23",
+  "date": "June '26",
+  "tagline": "She turned a Twitch stream into a life built around cars.",
+  "slides": [
+   "issues/luv/01.jpg",
+   "issues/luv/02.jpg",
+   "issues/luv/03.jpg",
+   "issues/luv/04.jpg",
+   "issues/luv/05.jpg",
+   "issues/luv/06.jpg",
+   "issues/luv/07.jpg",
+   "issues/luv/08.jpg",
+   "issues/luv/09.jpg",
+   "issues/luv/10.jpg",
+   "issues/luv/11.jpg",
+   "issues/luv/12.jpg",
+   "issues/luv/13.jpg",
+   "issues/luv/14.jpg"
+  ],
+  "v": "597e15"
+ },
+ {
+  "vol": "02",
+  "number": "005",
+  "slug": "leallicna",
+  "name": "Leallicna",
+  "handle": "leallicna",
+  "posted": "2026-06-22",
+  "date": "June '26",
+  "tagline": "Artist. Illustrator. Worldbuilder.",
+  "slides": [
+   "issues/leallicna/01.jpg",
+   "issues/leallicna/02.jpg",
+   "issues/leallicna/03.jpg",
+   "issues/leallicna/04.jpg",
+   "issues/leallicna/05.jpg",
+   "issues/leallicna/06.jpg",
+   "issues/leallicna/07.jpg",
+   "issues/leallicna/08.jpg",
+   "issues/leallicna/09.jpg",
+   "issues/leallicna/10.jpg",
+   "issues/leallicna/11.jpg",
+   "issues/leallicna/12.jpg",
+   "issues/leallicna/13.jpg",
+   "issues/leallicna/14.jpg",
+   "issues/leallicna/15.jpg",
+   "issues/leallicna/16.jpg"
+  ],
+  "v": "94b433"
+ },
+ {
+  "vol": "01",
+  "number": "020",
+  "slug": "lyric",
+  "name": "Lyric",
+  "handle": "bestfilmer",
+  "posted": "2026-06-12",
+  "date": "June '26",
+  "tagline": "The handle isn't a flex. It's a fact.",
+  "slides": [
+   "issues/lyric/01.jpg",
+   "issues/lyric/02.jpg",
+   "issues/lyric/03.jpg",
+   "issues/lyric/04.jpg",
+   "issues/lyric/05.jpg",
+   "issues/lyric/06.jpg",
+   "issues/lyric/07.jpg",
+   "issues/lyric/08.jpg",
+   "issues/lyric/09.jpg",
+   "issues/lyric/10.jpg",
+   "issues/lyric/11.jpg",
+   "issues/lyric/12.jpg",
+   "issues/lyric/13.jpg",
+   "issues/lyric/14.jpg",
+   "issues/lyric/15.jpg",
+   "issues/lyric/16.jpg"
+  ],
+  "v": "834882"
+ },
+ {
+  "vol": "01",
+  "number": "018",
+  "slug": "asher",
+  "name": "Asher",
+  "handle": "asherhyde",
+  "posted": "2026-06-10",
+  "date": "June '26",
+  "tagline": "The brands didn't hire him. They should have.",
+  "slides": [
+   "issues/asher/01.jpg",
+   "issues/asher/02.jpg",
+   "issues/asher/03.jpg",
+   "issues/asher/04.jpg",
+   "issues/asher/05.mp4",
+   "issues/asher/06.jpg",
+   "issues/asher/07.jpg",
+   "issues/asher/08.jpg",
+   "issues/asher/09.jpg",
+   "issues/asher/10.jpg",
+   "issues/asher/11.jpg",
+   "issues/asher/12.jpg",
+   "issues/asher/13.jpg",
+   "issues/asher/14.jpg"
+  ],
+  "v": "57d71d"
+ },
+ {
+  "vol": "01",
+  "number": "017",
+  "slug": "taylor",
+  "name": "Taylor",
+  "handle": "taylor.malone",
+  "posted": "2026-06-09",
+  "date": "June '26",
+  "tagline": "Most people pick a lane. Taylor built her own highway.",
+  "slides": [
+   "issues/taylor/01.jpg",
+   "issues/taylor/02.jpg",
+   "issues/taylor/03.jpg",
+   "issues/taylor/04.jpg",
+   "issues/taylor/05.mp4",
+   "issues/taylor/06.jpg",
+   "issues/taylor/07.jpg",
+   "issues/taylor/08.jpg",
+   "issues/taylor/09.jpg",
+   "issues/taylor/10.jpg",
+   "issues/taylor/11.jpg",
+   "issues/taylor/12.jpg"
+  ],
+  "v": "41aab3"
+ },
+ {
+  "vol": "01",
+  "number": "015",
+  "slug": "andy",
+  "name": "Andy",
+  "handle": "waitimgoatd",
+  "posted": "2026-06-08",
+  "date": "June '26",
+  "tagline": "Wait… he's goated.",
+  "slides": [
+   "issues/andy/01.jpg",
+   "issues/andy/02.jpg",
+   "issues/andy/03.jpg",
+   "issues/andy/04.jpg",
+   "issues/andy/05.jpg",
+   "issues/andy/06.jpg",
+   "issues/andy/07.jpg",
+   "issues/andy/08.jpg",
+   "issues/andy/09.jpg",
+   "issues/andy/10.jpg",
+   "issues/andy/11.jpg",
+   "issues/andy/12.jpg",
+   "issues/andy/13.jpg",
+   "issues/andy/14.jpg"
+  ],
+  "v": "59f13b"
+ },
+ {
+  "vol": "01",
+  "number": "007",
+  "slug": "tim",
+  "name": "Tim",
+  "handle": "cxsmo",
+  "posted": "2026-06-03",
+  "date": "June '26",
+  "tagline": "Every shot has a reason. Every cut has a feeling.",
+  "slides": [
+   "issues/tim/01.jpg",
+   "issues/tim/02.jpg",
+   "issues/tim/03.mp4",
+   "issues/tim/04.jpg",
+   "issues/tim/05.mp4",
+   "issues/tim/06.jpg",
+   "issues/tim/07.jpg",
+   "issues/tim/08.mp4",
+   "issues/tim/09.jpg",
+   "issues/tim/10.jpg",
+   "issues/tim/11.jpg",
+   "issues/tim/12.mp4",
+   "issues/tim/13.jpg"
+  ],
+  "v": "8e020f"
+ },
+ {
+  "vol": "01",
+  "number": "006",
+  "slug": "jesse",
+  "name": "Jesse",
+  "handle": "fitsofjesse",
+  "posted": "2026-06-03",
+  "date": "June '26",
+  "tagline": "Meet the face of the Houston fashion scene.",
+  "slides": [
+   "issues/jesse/01.jpg",
+   "issues/jesse/02.jpg",
+   "issues/jesse/03.jpg",
+   "issues/jesse/04.jpg",
+   "issues/jesse/05.jpg",
+   "issues/jesse/06.jpg",
+   "issues/jesse/07.jpg",
+   "issues/jesse/08.jpg",
+   "issues/jesse/09.jpg",
+   "issues/jesse/10.jpg",
+   "issues/jesse/11.jpg",
+   "issues/jesse/12.jpg",
+   "issues/jesse/13.jpg"
+  ],
+  "v": "4344ae"
+ },
+ {
+  "vol": "01",
+  "number": "003",
+  "slug": "benecio",
+  "name": "Benecio",
+  "handle": "bennythelifter",
+  "posted": "2026-05-31",
+  "date": "May '26",
+  "tagline": "Funnier than your favorite comedian. More jacked than your favorite athlete.",
+  "slides": [
+   "issues/benecio/01.jpg",
+   "issues/benecio/02.jpg",
+   "issues/benecio/03.jpg",
+   "issues/benecio/04.jpg",
+   "issues/benecio/05.jpg",
+   "issues/benecio/06.jpg",
+   "issues/benecio/07.mp4",
+   "issues/benecio/08.jpg",
+   "issues/benecio/09.jpg",
+   "issues/benecio/10.jpg",
+   "issues/benecio/11.jpg",
+   "issues/benecio/12.jpg",
+   "issues/benecio/13.jpg",
+   "issues/benecio/14.jpg"
+  ],
+  "v": "9a23f3"
  },
  {
   "vol": "01",
@@ -382,7 +752,8 @@ window.YURR_ISSUES = [
    "issues/rei/15.jpg",
    "issues/rei/16.jpg",
    "issues/rei/17.jpg"
-  ]
+  ],
+  "v": "9bd221"
  },
  {
   "vol": "01",
@@ -408,7 +779,8 @@ window.YURR_ISSUES = [
    "issues/halley/12.jpg",
    "issues/halley/13.jpg",
    "issues/halley/14.jpg"
-  ]
+  ],
+  "v": "5696de"
  },
  {
   "vol": "01",
@@ -434,7 +806,8 @@ window.YURR_ISSUES = [
    "issues/corbin/12.jpg",
    "issues/corbin/13.jpg",
    "issues/corbin/14.jpg"
-  ]
+  ],
+  "v": "529db3"
  },
  {
   "vol": "01",
@@ -462,7 +835,8 @@ window.YURR_ISSUES = [
    "issues/rayan/14.jpg",
    "issues/rayan/15.jpg",
    "issues/rayan/16.jpg"
-  ]
+  ],
+  "v": "81adec"
  },
  {
   "vol": "01",
@@ -488,7 +862,8 @@ window.YURR_ISSUES = [
    "issues/luke/12.jpg",
    "issues/luke/13.jpg",
    "issues/luke/14.jpg"
-  ]
+  ],
+  "v": "50017f"
  },
  {
   "vol": "01",
@@ -516,7 +891,8 @@ window.YURR_ISSUES = [
    "issues/sky/14.jpg",
    "issues/sky/15.jpg",
    "issues/sky/16.jpg"
-  ]
+  ],
+  "v": "7f5b02"
  },
  {
   "vol": "01",
@@ -544,7 +920,8 @@ window.YURR_ISSUES = [
    "issues/dan-bowers/14.jpg",
    "issues/dan-bowers/15.jpg",
    "issues/dan-bowers/16.jpg"
-  ]
+  ],
+  "v": "82b1d2"
  },
  {
   "vol": "01",
@@ -570,7 +947,8 @@ window.YURR_ISSUES = [
    "issues/rylan/12.jpg",
    "issues/rylan/13.jpg",
    "issues/rylan/14.jpg"
-  ]
+  ],
+  "v": "6501e4"
  },
  {
   "vol": "01",
@@ -596,7 +974,8 @@ window.YURR_ISSUES = [
    "issues/daeker/12.jpg",
    "issues/daeker/13.jpg",
    "issues/daeker/14.jpg"
-  ]
+  ],
+  "v": "618de2"
  },
  {
   "vol": "01",
@@ -620,7 +999,8 @@ window.YURR_ISSUES = [
    "issues/julia/10.jpg",
    "issues/julia/11.jpg",
    "issues/julia/12.jpg"
-  ]
+  ],
+  "v": "276a69"
  },
  {
   "vol": "01",
@@ -645,7 +1025,8 @@ window.YURR_ISSUES = [
    "issues/henry/11.jpg",
    "issues/henry/12.jpg",
    "issues/henry/13.jpg"
-  ]
+  ],
+  "v": "4bd84d"
  },
  {
   "vol": "01",
@@ -672,6 +1053,7 @@ window.YURR_ISSUES = [
    "issues/icaro/13.jpg",
    "issues/icaro/14.jpg",
    "issues/icaro/15.jpg"
-  ]
+  ],
+  "v": "6d914a"
  }
 ];

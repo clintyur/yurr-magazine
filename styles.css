@@ -22,7 +22,7 @@ main { flex: 1; }
 
 /* ---------- corner nav ---------- */
 .corners {
-  position: fixed; inset: 0 0 auto 0; z-index: 30;
+  position: absolute; inset: 0 0 auto 0; z-index: 30;
   display: flex; justify-content: space-between;
   padding: 18px clamp(20px, 5vw, 64px);
   font-size: 15px; letter-spacing: .02em; font-weight: 300;
@@ -72,7 +72,18 @@ main { flex: 1; }
 .viewer { width: min(440px, 100%, calc((100vh - 280px) * .8)); min-width: 240px; margin: 0 auto; }
 .frame { position: relative; aspect-ratio: 1638 / 2048; background: #f2f0ef; cursor: e-resize; overflow: hidden; touch-action: pan-y; }
 .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
-.frame img.on { opacity: 1; }
+.frame img.on, .frame video.on { opacity: 1; }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; background: #111; }
+.readlink { display: block; text-align: center; margin-top: 18px; font-size: 13px; color: var(--soft); transition: color .2s; }
+.readlink:hover { color: var(--orange); }
+
+/* ---------- typed-out interview ---------- */
+.read { max-width: 640px; margin: clamp(60px, 9vw, 110px) auto 0; }
+.read h2 { font-weight: 200; font-size: clamp(26px, 3vw, 36px); padding-bottom: 14px; border-bottom: 1px solid #ece8e6; margin-bottom: 8px; }
+.qa { padding: 26px 0; border-bottom: 1px solid #f1eeec; }
+.qa:last-child { border-bottom: 0; }
+.qa .q { font-weight: 300; color: var(--orange); font-size: clamp(17px, 1.6vw, 19px); line-height: 1.45; }
+.qa .a { margin-top: 12px; font-size: clamp(16px, 1.45vw, 17px); line-height: 1.75; color: var(--ink); }
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 13px; color: var(--soft); }
 .pager button { background: none; border: 0; font: inherit; font-size: 20px; color: var(--soft); cursor: pointer; padding: 2px 10px; transition: color .2s; }
 .pager button:hover { color: var(--orange); }
