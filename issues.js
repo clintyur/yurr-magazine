@@ -727,7 +727,7 @@ window.YURR_ISSUES = [
  },
  {
   "vol": "01",
-  "number": "011",
+  "number": "019",
   "slug": "rei",
   "name": "Rei",
   "handle": "rei.vax__",
@@ -840,7 +840,7 @@ window.YURR_ISSUES = [
  },
  {
   "vol": "01",
-  "number": "013",
+  "number": "010",
   "slug": "luke",
   "name": "Luke",
   "handle": "sendy_mcgee",
