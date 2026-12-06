@@ -2,42 +2,26 @@
 (() => {
   const ISSUES = [...window.YURR_ISSUES].sort((a, b) => b.number.localeCompare(a.number) || a.slug.localeCompare(b.slug));
   const app = document.getElementById("app");
-  const footMid = document.getElementById("foot-mid");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ig = (h) => `https://www.instagram.com/${encodeURIComponent(h)}/`;
+  const pad = (n) => String(n);
   let cleanup = null;
 
-  const card = (i) => `
-    <a class="card" href="#/issue/${i.slug}">
-      <div class="card-img"><img src="${i.slides[0]}" alt="${esc(i.name)} — yurr magazine issue ${i.number} cover" loading="lazy"></div>
-      <div class="card-meta"><span class="card-name">${esc(i.name)}</span><span class="card-num">ISSUE ${i.number}</span></div>
-      <div class="card-handle">@${esc(i.handle)}</div>
-    </a>`;
-
-  const grid = () => `
-    <section class="section" id="issues">
-      <div class="section-head"><h2>Vol. 02</h2><span>${ISSUES.length} issues</span></div>
-      <div class="grid">${ISSUES.map(card).join("")}</div>
-    </section>`;
-
-  function home(scrollToIssues) {
-    const f = ISSUES[0];
-    const marq = Array(8).fill("<span>covering cool people doing cool sh*t ✦</span>").join("");
+  function home() {
     app.innerHTML = `
       <section class="hero">
-        <a class="hero-cover" href="#/issue/${f.slug}"><img src="${f.slides[0]}" alt="${esc(f.name)} cover"></a>
-        <div>
-          <div class="kicker"><b>Latest</b> · Issue ${f.number} · ${esc(f.date)}</div>
-          <h1 class="hero-name">${esc(f.name)}</h1>
-          <p class="hero-tag">${esc(f.tagline)}</p>
-          <p class="hero-handle">@${esc(f.handle)}</p>
-          <a class="btn" href="#/issue/${f.slug}">Read the issue <span aria-hidden="true">→</span></a>
+        <div class="mark">
+          <h1>yurr magazine.</h1>
+          <p>covering cool people doing cool sh*t</p>
         </div>
       </section>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track">${marq}${marq}</div></div>
-      ${grid()}`;
-    footMid.textContent = "yurr magazine.";
-    if (scrollToIssues) document.getElementById("issues").scrollIntoView();
+      <section class="archive" aria-label="Issues">
+        ${ISSUES.map((i, k) => `
+          <a class="tile" href="#/issue/${i.slug}">
+            <img src="${i.slides[0]}" alt="${esc(i.name)} — issue ${i.number}" ${k > 9 ? 'loading="lazy"' : ""}>
+            <span class="cap"><span>${esc(i.name.toLowerCase())}</span><span>${i.number}</span></span>
+          </a>`).join("")}
+      </section>`;
   }
 
   function issue(slug) {
@@ -47,82 +31,84 @@
     const newer = ISSUES[idx - 1], older = ISSUES[idx + 1];
     const n = i.slides.length;
     app.innerHTML = `
-      <section class="reader">
-        <div class="reader-head">
-          <h1><em>${esc(i.name)}</em></h1>
-          <div class="meta">Issue ${i.number} · ${esc(i.date)}<br><a href="${ig(i.handle)}" target="_blank" rel="noopener">@${esc(i.handle)} ↗</a></div>
-        </div>
-        <div class="stage">
-          <div class="track" tabindex="0" aria-label="Issue slides">
-            ${i.slides.map((s, k) => `<img src="${s}" alt="${esc(i.name)} — slide ${k + 1} of ${n}" ${k > 1 ? 'loading="lazy"' : ""}>`).join("")}
+      <article class="issue">
+        <a class="back" href="#/">← issues</a>
+        <h1>${esc(i.name)} <b>*</b></h1>
+        <p class="sub">issue ${i.number} · ${esc(i.date.toLowerCase())} · <a href="${ig(i.handle)}" target="_blank" rel="noopener">@${esc(i.handle)}</a></p>
+        <p class="blurb">${esc(i.tagline)}</p>
+        <div class="viewer">
+          <div class="frame" role="button" tabindex="0" aria-label="Next slide">
+            ${i.slides.map((s, k) => `<img src="${s}" alt="${esc(i.name)} — page ${k + 1} of ${n}" ${k > 1 ? 'loading="lazy"' : ""}>`).join("")}
           </div>
-          <button class="arrow prev" aria-label="Previous slide">←</button>
-          <button class="arrow next" aria-label="Next slide">→</button>
-          <div class="progress"><div></div></div>
-          <div class="counter"><span class="pos">01 / ${String(n).padStart(2, "0")}</span><span>swipe or use ← →</span></div>
+          <div class="pager">
+            <button class="prev" aria-label="Previous page">‹</button>
+            <span class="pos"></span>
+            <button class="next" aria-label="Next page">›</button>
+          </div>
         </div>
-        <div class="thumbs">${i.slides.map((s, k) => `<button aria-label="Go to slide ${k + 1}"><img src="${s}" alt="" loading="lazy"></button>`).join("")}</div>
-        <nav class="pager">
-          ${older ? `<a href="#/issue/${older.slug}"><small>← Issue ${older.number}</small><strong>${esc(older.name)}</strong></a>` : "<span></span>"}
-          ${newer ? `<a href="#/issue/${newer.slug}"><small>Issue ${newer.number} →</small><strong>${esc(newer.name)}</strong></a>` : `<a href="#/issues"><small>All issues →</small><strong>Vol. 02</strong></a>`}
+        <nav class="nextissue">
+          ${older ? `<a href="#/issue/${older.slug}">← issue ${older.number}<b>${esc(older.name)}</b></a>` : "<span></span>"}
+          ${newer ? `<a href="#/issue/${newer.slug}">issue ${newer.number} →<b>${esc(newer.name)}</b></a>` : `<a href="#/">all issues →<b>vol. 02</b></a>`}
         </nav>
-      </section>`;
-    footMid.textContent = "@" + i.handle;
+      </article>`;
 
-    const track = app.querySelector(".track");
+    const imgs = [...app.querySelectorAll(".frame img")];
+    const frame = app.querySelector(".frame"), pos = app.querySelector(".pos");
     const prev = app.querySelector(".prev"), next = app.querySelector(".next");
-    const bar = app.querySelector(".progress div"), pos = app.querySelector(".pos");
-    const thumbs = [...app.querySelectorAll(".thumbs button")];
-    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = (k) => track.scrollTo({ left: Math.max(0, Math.min(n - 1, k)) * track.clientWidth, behavior: "smooth" });
-    const update = () => {
-      const k = cur();
-      prev.disabled = k === 0; next.disabled = k === n - 1;
-      bar.style.width = ((k + 1) / n) * 100 + "%";
-      pos.textContent = `${String(k + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
-      thumbs.forEach((t, j) => t.classList.toggle("on", j === k));
-      const t = thumbs[k], strip = t && t.parentElement;
-      if (t) strip.scrollTo({ left: t.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
+    let cur = 0;
+    const show = (k) => {
+      cur = Math.max(0, Math.min(n - 1, k));
+      imgs.forEach((im, j) => im.classList.toggle("on", j === cur));
+      pos.textContent = `${pad(cur + 1)} / ${pad(n)}`;
+      prev.disabled = cur === 0; next.disabled = cur === n - 1;
+      const ahead = imgs[cur + 1]; if (ahead) ahead.loading = "eager";
     };
-    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
-    prev.onclick = () => go(cur() - 1);
-    next.onclick = () => go(cur() + 1);
-    thumbs.forEach((t, j) => (t.onclick = () => go(j)));
+    prev.onclick = () => show(cur - 1);
+    next.onclick = () => show(cur + 1);
+    frame.onclick = (e) => {
+      const r = frame.getBoundingClientRect();
+      show(e.clientX - r.left < r.width / 3 ? cur - 1 : cur + 1);
+    };
+    let sx = null;
+    frame.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+    frame.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    });
+    frame.addEventListener("click", (e) => e.preventDefault());
     const onKey = (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
     };
     document.addEventListener("keydown", onKey);
     cleanup = () => document.removeEventListener("keydown", onKey);
-    update();
+    show(0);
   }
 
   function about() {
-    const slides = ISSUES.reduce((a, i) => a + i.slides.length, 0);
+    const pages = ISSUES.reduce((a, i) => a + i.slides.length, 0);
     app.innerHTML = `
       <section class="about">
-        <h1>Covering cool people doing <em>cool sh*t.</em></h1>
-        <p><b>yurr magazine.</b> is a digital magazine about the artists, designers, skaters, producers and creators building something on their own terms. Every issue is one person: a cover, an interview, and the fits.</p>
+        <h1>covering cool people doing cool sh<b>*</b>t.</h1>
+        <p>yurr magazine. is a digital magazine about the artists, designers, skaters, producers and creators building something on their own terms. Every issue is one person: a cover, an interview, and the fits.</p>
         <div class="stats">
-          <div><strong>${ISSUES.length}</strong><span>Issues in Vol. 02</span></div>
-          <div><strong>${slides}</strong><span>Pages</span></div>
-          <div><strong>3</strong><span>Colors. Ever.</span></div>
+          <div><b>${ISSUES.length}</b><span>issues</span></div>
+          <div><b>${pages}</b><span>pages</span></div>
+          <div><b>02</b><span>volume</span></div>
         </div>
       </section>`;
-    footMid.textContent = "yurr magazine.";
   }
 
   function route() {
     if (cleanup) { cleanup(); cleanup = null; }
-    const h = location.hash.replace(/^#\/?/, "");
-    const [page, arg] = h.split("/");
-    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#/" + page));
+    const [page, arg] = location.hash.replace(/^#\/?/, "").split("/");
     if (page === "issue" && arg) issue(decodeURIComponent(arg));
     else if (page === "about") about();
-    else home(page === "issues");
+    else home();
     const cur = ISSUES.find((i) => i.slug === arg);
     document.title = page === "issue" && cur ? `${cur.name} — yurr magazine.` : "yurr magazine.";
-    if (page !== "issues") window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
   route();
