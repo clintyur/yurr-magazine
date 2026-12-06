@@ -1,47 +1,100 @@
-"""Convert final issue folders into web-sized slides + issues.json.
-Edit ISSUES below to change lineup/numbers, then: python3 tools/build_images.py"""
-import json, os, re, sys
+"""Convert final issue folders into web-sized slides + issues.js.
+Edit ISSUES below to change lineup/numbers, delete issues/<slug>/ for any issue whose
+source changed, then: python3 tools/build_images.py"""
+import json, os, re
 from PIL import Image
 
-SRC = "/Users/clinthall/Desktop/Yurr Magazine Master Prompt Vol. 2"
-OUT = os.path.join(os.path.dirname(__file__), "..", "issues")
+V2 = "/Users/clinthall/Desktop/Yurr Magazine Master Prompt Vol. 2"
+DL = "/Users/clinthall/Downloads"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "issues")
+
+# posted = date it went up on @yurrmagazine (sort order, newest first)
 ISSUES = [
-  # number, slug, name, handle, folder, date, tagline
-  ("001","trap","Trap","trapbeforeyourap","yurr_trap_issue001_final 2","June '26","Creative. Nurse. One-man brand."),
-  ("003","blazen","Blazen","blazen.psd","yurr_blazen_issue003_final","June '26","Creating for the culture."),
-  ("004","david","David","david.turner_","yurr_david_issue004_final","June '26","He let the clothes do the talking."),
-  ("009","aurel","Aurel","aurel_sex","yurr_issue_009","June '26","Chaos, garbage, and genius."),
-  ("011","jaden","Jaden","jadentillou","yurr_jaden_issue011_final","June '26","He'd be creating even if nobody was watching."),
-  ("012","42","42","42ceo","yurr_magazine_issue012_final","June '26","You're honestly cooked if you're not passionate about it."),
-  ("013","armaan","Armaan","foreigncrush","yurr_armaan_issue013_final","June '26","The search for complete creative control."),
-  ("014","drew","Drew","drewtubed","yurr_drew_issue014_final","July '26","One great guy. Dozens of characters."),
-  ("014","veda","Veda","vedarth_","yurr_veda_test_issue014","June '26","Skater. Builder. Red Bull athlete."),
-  ("015","harry","Harry","harryjjenko","yurr_harry_issue015_final","July '26","He doesn't make the music. He makes the career."),
-  ("016","sara","Sara","sara.kolli","yurr_sara_issue016_final","July '26","Call it curiosity."),
+  # ---------------- VOL. 02 ----------------
+  dict(vol="02", number="019", slug="rio", name="Rio", handle="dior333rio", posted="2026-10-16", date="Oct '26",
+       tagline="From a Texas backyard to New York Fashion Week.", src=[f"{DL}/yurr_issue_019"]),
+  dict(vol="02", number="016", slug="sara", name="Sara", handle="sara.kolli", posted="2026-07-05", date="July '26",
+       tagline="Call it curiosity.", src=[f"{V2}/yurr_sara_issue016_final"]),
+  dict(vol="02", number="015", slug="harry", name="Harry", handle="harryjjenko", posted="2026-07-04", date="July '26",
+       tagline="He doesn't make the music. He makes the career.", src=[f"{V2}/yurr_harry_issue015_final"]),
+  dict(vol="02", number="014", slug="drew", name="Drew", handle="drewtubed", posted="2026-07-01", date="July '26",
+       tagline="One great guy. Dozens of characters.", src=[f"{V2}/yurr_drew_issue014_final"]),
+  dict(vol="02", number="013", slug="armaan", name="Armaan", handle="foreigncrush", posted="2026-06-30", date="June '26",
+       tagline="The search for complete creative control.", src=[f"{V2}/yurr_armaan_issue013_final"]),
+  dict(vol="02", number="012", slug="42", name="42", handle="42ceo", posted="2026-06-29", date="June '26",
+       tagline="You're honestly cooked if you're not passionate about it.", src=[f"{V2}/yurr_magazine_issue012_final"]),
+  dict(vol="02", number="011", slug="jaden", name="Jaden", handle="jadentillou", posted="2026-06-28", date="June '26",
+       tagline="He'd be creating even if nobody was watching.", src=[f"{V2}/yurr_jaden_issue011_final"]),
+  dict(vol="02", number="009", slug="aurel", name="Aurel", handle="aurel_sex", posted="2026-06-26", date="June '26",
+       tagline="Chaos, garbage, and genius.", src=[f"{V2}/yurr_issue_009"]),
+  dict(vol="02", number="006", slug="veda", name="Veda", handle="vedarth__", posted="2026-06-24", date="June '26",
+       tagline="Slope style champion. Street legend. World traveler. Earth lover.", src=[f"{V2}/@vedarth_ interview"]),
+  dict(vol="02", number="004", slug="david", name="David", handle="david.turner_", posted="2026-06-20", date="June '26",
+       tagline="He let the clothes do the talking.", src=[f"{V2}/yurr_david_issue004_final"]),
+  dict(vol="02", number="003", slug="blazen", name="Blazen", handle="blazen.psd", posted="2026-06-19", date="June '26",
+       tagline="Creating for the culture.", src=[f"{V2}/yurr_blazen_issue003_final"]),
+  dict(vol="02", number="001", slug="trap", name="Trap", handle="trapbeforeyourap", posted="2026-06-17", date="June '26",
+       tagline="Creative. Nurse. One-man brand.", src=[f"{V2}/yurr_trap_issue001_final 2"]),
+  # ---------------- VOL. 01 ----------------
+  dict(vol="01", number="011", slug="mena", name="Mena", handle="menanados", posted="2026-06-18", date="June '26",
+       tagline="The munchies never looked this good.", src=[f"{DL}/yurr_mena_final pt 1", f"{DL}/yurr_jimena_final"]),
+  dict(vol="01", number="011", slug="rei", name="Rei", handle="rei.vax__", posted="2026-06-11", date="June '26",
+       tagline="Some people collect culture. Rei crochets it.", src=[f"{DL}/yurr_rei_final"]),
+  dict(vol="01", number="012", slug="halley", name="Halley", handle="halleyz", posted="2026-06-08", date="June '26",
+       tagline="Chef. Stylist. Photographer. Pick one — she'll do all four.", src=[f"{DL}/yurr_halley_final"]),
+  dict(vol="01", number="014", slug="corbin", name="Corbin", handle="corbo.jpg", posted="2026-06-07", date="June '26",
+       tagline="Your favorite sales rep has better fits than your favorite influencer.", src=[f"{DL}/yurr_corbin_014_final final"]),
+  dict(vol="01", number="013", slug="rayan", name="Rayan", handle="clovercashelle", posted="2026-06-07", date="June '26",
+       tagline="She doesn't play what you want. She plays what you need.", src=[f"{DL}/yurr_rayan_final"]),
+  dict(vol="01", number="013", slug="luke", name="Luke", handle="sendy_mcgee", posted="2026-06-06", date="June '26",
+       tagline="Six titles. One jersey. Zero doubts.", src=[f"{DL}/yurr_luke_final"]),
+  dict(vol="01", number="009", slug="sky", name="Sky", handle="skysixhardy", posted="2026-06-06", date="June '26",
+       tagline="He doesn't just wear art — he puts it on you.", src=[f"{DL}/yurr_sky_final"]),
+  dict(vol="01", number="011", slug="dan-bowers", name="Dan Bowers", handle="danbowers65", posted="2026-06-05", date="June '26",
+       tagline="Everybody's chronically online. He's just chronically in love.", src=[f"{DL}/yurr_danbowers_final"]),
+  dict(vol="01", number="008", slug="rylan", name="Rylan", handle="rylanholmes", posted="2026-06-04", date="June '26",
+       tagline="The algorithm didn't push him. It had no choice.", src=[f"{DL}/yurr_rylan_final"]),
+  dict(vol="01", number="005", slug="daeker", name="Daeker", handle="daekerdenim", posted="2026-06-02", date="June '26",
+       tagline="He doesn't follow denim trends — he sets them.", src=[f"{DL}/yurr_daeker_final"]),
+  dict(vol="01", number="004", slug="julia", name="Julia", handle="juultje.sb", posted="2026-06-01", date="June '26",
+       tagline="Meet the new face of women's skateboarding.", src=[f"{DL}/yurr_julia_final"]),
+  dict(vol="01", number="002", slug="henry", name="Henry", handle="henryvaler", posted="2026-05-30", date="May '26",
+       tagline="He didn't wait for a seat at the table — he built his own.", src=[f"{DL}/yurr_henry_final"]),
+  dict(vol="01", number="001", slug="icaro", name="Ícaro", handle="icarotoca", posted="2026-05-29", date="May '26",
+       tagline="Meet your new favorite comedian.", src=[f"{DL}/yurr_icaro_final"]),
 ]
 
-def order(files):
+def is_slide(f):
+    return f.lower().endswith(".png") and "overlay" not in f.lower()
+
+def order_named(files):
+    """yurr_cover / yurr_qa_..._qNN / yurr_outfit_..._NN / yurr_outro style folders."""
     get = lambda pat: sorted(f for f in files if re.search(pat, f))
     cover, outro = get(r"cover"), get(r"outro")
-    qas = get(r"_qa_.*q\d+\.png$"); fits = get(r"_outfit_\d+_\d+\.png$")
+    qas, fits = get(r"_qa_.*q\d+\.png$"), get(r"_outfit_\d+_\d+\.png$")
     seq = cover[:1]
     for i in range(max(len(qas), len(fits))):
         seq += qas[i:i+1] + fits[i:i+1]
     return seq + outro[:1]
 
+def order_folder(d):
+    files = [f for f in os.listdir(d) if is_slide(f)]
+    numbered = sorted(f for f in files if re.match(r"\d\d_", f))
+    return numbered if numbered else order_named([f for f in files if f.startswith("yurr_")])
+
 data = []
-for num, slug, name, handle, folder, date, tag in ISSUES:
-    d = os.path.join(SRC, folder); od = os.path.join(OUT, slug); os.makedirs(od, exist_ok=True)
-    seq = order([f for f in os.listdir(d) if f.startswith("yurr_") and f.endswith(".png")])
-    if not seq:  # pre-ordered folders like 01_cover.png, 02_qa_q01.png ...
-        seq = sorted(f for f in os.listdir(d) if re.match(r"\d\d_.*\.png$", f))
+for it in ISSUES:
+    od = os.path.join(OUT, it["slug"]); os.makedirs(od, exist_ok=True)
+    seq = [os.path.join(d, f) for d in it["src"] for f in order_folder(d)]
     slides = []
-    for i, f in enumerate(seq, 1):
-        dst = os.path.join(od, f"{i:02d}.jpg"); slides.append(f"issues/{slug}/{i:02d}.jpg")
+    for i, path in enumerate(seq, 1):
+        dst = os.path.join(od, f"{i:02d}.jpg"); slides.append(f"issues/{it['slug']}/{i:02d}.jpg")
         if not os.path.exists(dst):
-            im = Image.open(os.path.join(d, f)).convert("RGB"); im.thumbnail((1080, 1350), Image.LANCZOS)
-            im.save(dst, "JPEG", quality=84, optimize=True, progressive=True)
-    data.append(dict(number=num, slug=slug, name=name, handle=handle, date=date, tagline=tag, slides=slides))
-    print(num, slug, len(slides), "slides")
+            im = Image.open(path).convert("RGB")
+            im.thumbnail((1080, 1350)); im.save(dst, "JPEG", quality=84, optimize=True, progressive=True)
+    entry = {k: v for k, v in it.items() if k != "src"}; entry["slides"] = slides
+    data.append(entry)
+    print(it["vol"], it["number"], it["slug"], len(slides), "slides")
+
 with open(os.path.join(OUT, "..", "issues.js"), "w") as fh:
-    fh.write("window.YURR_ISSUES = " + json.dumps(data, indent=1) + ";\n")
+    fh.write("window.YURR_ISSUES = " + json.dumps(data, indent=1, ensure_ascii=False) + ";\n")
