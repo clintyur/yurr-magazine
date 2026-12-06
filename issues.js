@@ -301,6 +301,34 @@ window.YURR_ISSUES = [
  },
  {
   "vol": "02",
+  "number": "002",
+  "slug": "mena",
+  "name": "Mena",
+  "handle": "menanados",
+  "posted": "2026-06-18",
+  "date": "June '26",
+  "tagline": "The munchies never looked this good.",
+  "slides": [
+   "issues/mena/01.jpg",
+   "issues/mena/02.jpg",
+   "issues/mena/03.jpg",
+   "issues/mena/04.jpg",
+   "issues/mena/05.jpg",
+   "issues/mena/06.jpg",
+   "issues/mena/07.jpg",
+   "issues/mena/08.jpg",
+   "issues/mena/09.jpg",
+   "issues/mena/10.jpg",
+   "issues/mena/11.jpg",
+   "issues/mena/12.jpg",
+   "issues/mena/13.jpg",
+   "issues/mena/14.jpg",
+   "issues/mena/15.jpg",
+   "issues/mena/16.jpg"
+  ]
+ },
+ {
+  "vol": "02",
   "number": "001",
   "slug": "trap",
   "name": "Trap",
@@ -325,34 +353,6 @@ window.YURR_ISSUES = [
    "issues/trap/14.jpg",
    "issues/trap/15.jpg",
    "issues/trap/16.jpg"
-  ]
- },
- {
-  "vol": "01",
-  "number": "011",
-  "slug": "mena",
-  "name": "Mena",
-  "handle": "menanados",
-  "posted": "2026-06-18",
-  "date": "June '26",
-  "tagline": "The munchies never looked this good.",
-  "slides": [
-   "issues/mena/01.jpg",
-   "issues/mena/02.jpg",
-   "issues/mena/03.jpg",
-   "issues/mena/04.jpg",
-   "issues/mena/05.jpg",
-   "issues/mena/06.jpg",
-   "issues/mena/07.jpg",
-   "issues/mena/08.jpg",
-   "issues/mena/09.jpg",
-   "issues/mena/10.jpg",
-   "issues/mena/11.jpg",
-   "issues/mena/12.jpg",
-   "issues/mena/13.jpg",
-   "issues/mena/14.jpg",
-   "issues/mena/15.jpg",
-   "issues/mena/16.jpg"
   ]
  },
  {

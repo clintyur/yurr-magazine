@@ -33,11 +33,11 @@ ISSUES = [
        tagline="He let the clothes do the talking.", src=[f"{V2}/yurr_david_issue004_final"]),
   dict(vol="02", number="003", slug="blazen", name="Blazen", handle="blazen.psd", posted="2026-06-19", date="June '26",
        tagline="Creating for the culture.", src=[f"{V2}/yurr_blazen_issue003_final"]),
+  dict(vol="02", number="002", slug="mena", name="Mena", handle="menanados", posted="2026-06-18", date="June '26",
+       tagline="The munchies never looked this good.", src=[f"{V2}/yurr_mena_issue002_final"]),
   dict(vol="02", number="001", slug="trap", name="Trap", handle="trapbeforeyourap", posted="2026-06-17", date="June '26",
        tagline="Creative. Nurse. One-man brand.", src=[f"{V2}/yurr_trap_issue001_final 2"]),
   # ---------------- VOL. 01 ----------------
-  dict(vol="01", number="011", slug="mena", name="Mena", handle="menanados", posted="2026-06-18", date="June '26",
-       tagline="The munchies never looked this good.", src=[f"{DL}/yurr_mena_final pt 1", f"{DL}/yurr_jimena_final"]),
   dict(vol="01", number="011", slug="rei", name="Rei", handle="rei.vax__", posted="2026-06-11", date="June '26",
        tagline="Some people collect culture. Rei crochets it.", src=[f"{DL}/yurr_rei_final"]),
   dict(vol="01", number="012", slug="halley", name="Halley", handle="halleyz", posted="2026-06-08", date="June '26",
