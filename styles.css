@@ -118,6 +118,10 @@ main { flex: 1; }
   .about .row { font-size: 14px; }
   .foot { flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 }
+.about .member { padding: 18px 0; border-bottom: 1px solid #f2efee; }
+.about .member b { display: block; font-weight: 400; font-size: clamp(18px, 2vw, 22px); color: var(--ink); }
+.about .member span { display: block; font-size: 14px; color: var(--soft); margin-top: 4px; line-height: 1.5; }
+.about .member a { display: inline-block; font-size: 14px; color: var(--orange); margin-top: 4px; }
 .about .block p { color: var(--ink); max-width: none; margin: 16px 0 0; }
 .about .block p a { color: var(--orange); }
 .about .stats { display: flex; justify-content: center; gap: clamp(30px, 7vw, 80px); margin-top: 54px; }

@@ -134,6 +134,7 @@
   const IG = "yurrmagazine";
   const EMAIL = "";  // e.g. "hello@yurrmagazine.com" once it exists
   const TEAM = [  // { name, role, handle }
+    { name: "Clinton Hall", role: "Founder, Private Chef, Influencer, and Event Planner", handle: "" },
   ];
 
   function team() {
@@ -144,7 +145,7 @@
         <div class="block">
           <h2>who we are</h2>
           ${TEAM.length ? TEAM.map((m) => `
-            <div class="row"><span>${esc(m.name)}</span><span>${esc(m.role)}${m.handle ? ` · <a href="${ig(m.handle)}" target="_blank" rel="noopener">@${esc(m.handle)}</a>` : ""}</span></div>`).join("")
+            <div class="member"><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.handle ? `<a href="${ig(m.handle)}" target="_blank" rel="noopener">@${esc(m.handle)}</a>` : ""}</div>`).join("")
           : `<p>roster coming soon.</p>`}
         </div>
         <div class="block">
