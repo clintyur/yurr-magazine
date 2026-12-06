@@ -30,6 +30,8 @@ main { flex: 1; }
 }
 .corners a { transition: opacity .2s; }
 .corners a:hover { opacity: .55; }
+.corners .right { display: flex; gap: clamp(16px, 2.4vw, 28px); }
+.corners a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
 
 /* ---------- hero ---------- */
 .hero { display: grid; place-items: center; padding: clamp(110px, 14vw, 180px) 20px clamp(48px, 6vw, 80px); }
@@ -106,6 +108,18 @@ main { flex: 1; }
 .about .story .sign { color: var(--soft); margin-top: 26px; }
 .about .who { margin-top: 54px; }
 .about .who a { color: var(--orange); white-space: nowrap; }
+.about .lead { color: var(--soft); }
+.about .block { text-align: left; max-width: 56ch; margin: 54px auto 0; }
+.about .block h2 { font-weight: 400; font-size: 12px; color: var(--soft); border-bottom: 1px solid #ece8e6; padding-bottom: 10px; }
+.about .row { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid #f2efee; font-size: 15px; }
+.about .row span:last-child { color: var(--soft); text-align: right; }
+.about .row a, .about .lead a { color: var(--orange); white-space: nowrap; }
+@media (max-width: 520px) {
+  .about .row { font-size: 14px; }
+  .foot { flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+}
+.about .block p { color: var(--ink); max-width: none; margin: 16px 0 0; }
+.about .block p a { color: var(--orange); }
 .about .stats { display: flex; justify-content: center; gap: clamp(30px, 7vw, 80px); margin-top: 54px; }
 .about .stats b { display: block; font-weight: 300; font-size: 44px; color: var(--ink); line-height: 1; }
 .about .stats span { font-size: 12px; color: var(--soft); }

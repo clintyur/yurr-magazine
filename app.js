@@ -130,14 +130,62 @@
       </section>`;
   }
 
+  // ── team + contact: edit these lists as things get finalized ──────────────
+  const IG = "yurrmagazine";
+  const EMAIL = "";  // e.g. "hello@yurrmagazine.com" once it exists
+  const TEAM = [  // { name, role, handle }
+  ];
+
+  function team() {
+    app.innerHTML = `
+      <section class="about">
+        <h1>the team<b>.</b></h1>
+        <p class="lead">the people behind yurr magazine.</p>
+        <div class="block">
+          <h2>who we are</h2>
+          ${TEAM.length ? TEAM.map((m) => `
+            <div class="row"><span>${esc(m.name)}</span><span>${esc(m.role)}${m.handle ? ` · <a href="${ig(m.handle)}" target="_blank" rel="noopener">@${esc(m.handle)}</a>` : ""}</span></div>`).join("")
+          : `<p>roster coming soon.</p>`}
+        </div>
+        <div class="block">
+          <h2>join the team</h2>
+          <p>writers, photographers, editors, people who know people doing cool sh*t. applications are opening soon.</p>
+          <p>until then, <a href="${ig(IG)}" target="_blank" rel="noopener">dm @${IG}</a> and tell us what you'd bring.</p>
+        </div>
+      </section>`;
+  }
+
+  function contact() {
+    const mail = EMAIL ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : "email coming soon.";
+    const dm = `<a href="${ig(IG)}" target="_blank" rel="noopener">dm @${IG}</a>`;
+    app.innerHTML = `
+      <section class="about">
+        <h1>contact<b>.</b></h1>
+        <p class="lead">${EMAIL ? mail : `${mail} for now, ${dm}.`}</p>
+        <div class="block">
+          <h2>reach out about</h2>
+          <div class="row"><span>get interviewed</span><span>${dm}</span></div>
+          <div class="row"><span>put us on someone</span><span>${dm}</span></div>
+          <div class="row"><span>brands + partnerships</span><span>${EMAIL ? mail : dm}</span></div>
+          <div class="row"><span>press</span><span>${EMAIL ? mail : dm}</span></div>
+        </div>
+      </section>`;
+  }
+
   function route() {
     if (cleanup) { cleanup(); cleanup = null; }
     const [page, arg] = location.hash.replace(/^#\/?/, "").split("/");
     if (page === "issue" && arg) issue(decodeURIComponent(arg));
     else if (page === "about") about();
+    else if (page === "team") team();
+    else if (page === "contact") contact();
     else home();
     const cur = ISSUES.find((i) => i.slug === arg);
     document.title = page === "issue" && cur ? `${cur.name} — yurr magazine.` : "yurr magazine.";
+    document.querySelectorAll(".corners a").forEach((a) => {
+      if (a.dataset.page === (page === "issue" ? "" : page || "")) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
