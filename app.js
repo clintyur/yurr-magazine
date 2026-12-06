@@ -37,7 +37,7 @@
     app.innerHTML = `
       <article class="issue">
         <a class="back" href="#/">← issues</a>
-        <h1>${esc(i.name)} <b>*</b></h1>
+        <h1>${esc(i.name)}</h1>
         <p class="sub">vol. ${i.vol} · issue ${i.number} · ${esc(i.date.toLowerCase())} · <a href="${ig(i.handle)}" target="_blank" rel="noopener">@${esc(i.handle)}</a></p>
         <p class="blurb">${esc(i.tagline)}</p>
         <div class="viewer">
