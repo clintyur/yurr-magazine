@@ -133,8 +133,8 @@
   // ── team + contact: edit these lists as things get finalized ──────────────
   const IG = "yurrmagazine";
   const EMAIL = "";  // e.g. "hello@yurrmagazine.com" once it exists
-  const TEAM = [  // { name, role, handle }
-    { name: "Clinton Hall", role: "Founder, Private Chef, Influencer, and Event Planner", handle: "" },
+  const TEAM = [  // { name, role, handle, photo }  (photos live in team/)
+    { name: "Clinton Hall", role: "Founder, Private Chef, Influencer, and Event Planner", handle: "clintyurr", photo: "team/clinton.jpg" },
   ];
 
   function team() {
@@ -145,7 +145,10 @@
         <div class="block">
           <h2>who we are</h2>
           ${TEAM.length ? TEAM.map((m) => `
-            <div class="member"><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.handle ? `<a href="${ig(m.handle)}" target="_blank" rel="noopener">@${esc(m.handle)}</a>` : ""}</div>`).join("")
+            <div class="member${m.photo ? " has-photo" : ""}">
+              ${m.photo ? `<img src="${m.photo}?v=1" alt="${esc(m.name)}" loading="lazy">` : ""}
+              <div><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.handle ? `<a href="${ig(m.handle)}" target="_blank" rel="noopener">@${esc(m.handle)}</a>` : ""}</div>
+            </div>`).join("")
           : `<p>roster coming soon.</p>`}
         </div>
         <div class="block">
