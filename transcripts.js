@@ -1,4 +1,41 @@
 window.YURR_TEXT = {
+ "max": [
+  {
+   "q": "Before we talk about the art, tell us about yourself. Who is max.a_mil?",
+   "a": "What's good! I'm Maxamil. I'm a fashion designer, stepping more into my role as a director for my brand, Wasted Youth Crew. Born in Toronto, raised in Cali. I'm here to inspire, and I was made to make it.",
+   "slide": "issues/max/02.jpg"
+  },
+  {
+   "q": "Your bio says you create. What kinds of things do you create?",
+   "a": "I create a lot! The main thing I make is clothes for my brand. I upcycle every piece from the thrift to make my 1 of 1's. I work with bleach, dye and rhinestones, and finish with a screen print. The videos I make promote those pieces and the brand, usually funny bits or eye-appealing projects to show off the art. I was created to create.",
+   "slide": "issues/max/04.jpg"
+  },
+  {
+   "q": "Every artist develops their own creative process over time. What does a piece of clothing look like from the first idea to the finished piece?",
+   "a": "My process always starts with whatever catches my eye, from clothes I see out in public or at the shop to whatever I'm watching that day. Lots of cartoons inspire the colors I use in my clothes, and TV and movies inspire the videos I make. The beginning of a piece could just be an image in my brain, but I also sketch what I want to see. The main thing is making what I want to see in the world.",
+   "slide": "issues/max/06.jpg"
+  },
+  {
+   "q": "My favorite thing you've done so far is the kickball event with Crema and Good Problems. How did that come about, and what's next?",
+   "a": "Thank you! That kickball game might be my favorite event too. It actually started as a basketball game. I was calling out brands to play, but I didn't get many responses, and ball courts are mad expensive. Then I got some inspiration watching Boondocks and switched it to kickball. I reached out to the park I grew up at and we set a date. Good Problems are good people. We met a year prior and they were down with the vision. Crema was the same. They were open to it and even made an exclusive WYC flavor for the event. We got the teams together and it was the best experience for the community. Can't wait to do the next one when we ramp it up.",
+   "slide": "issues/max/08.jpg"
+  },
+  {
+   "q": "What kind of stuff does Wasted Youth Crew produce, and what makes you produce each piece separately? Is it the vibe you're feeling at the time?",
+   "a": "Wasted Youth Crew produces art. Since day one, that's all it's ever been about. What was once a collective of creatives turned into a clothing brand directed by one. Now we're also pumping out films, with many more arts on the way. It's always been about building community and producing art. The pieces come from the vibe I'm feeling for sure, and from whatever I draw inspiration from: TV, movies, books, music, traveling. Especially those 3AM ideas you have to execute on.",
+   "slide": "issues/max/10.jpg"
+  },
+  {
+   "q": "As your brand continues to evolve, what's something you're hoping to create over the next few years that you haven't had the chance to explore yet?",
+   "a": "I'm gonna keep steady posting short-form content and building the brand's community. I'm also looking forward to producing some good films for the brand, including a short film in the works. The Careless Creatives, the people I work with and my best friends, are putting in hard work to cook up some masterpieces. There are also events I haven't done yet that I'll be working on next year, like that basketball game. New York too. Y'all will be seeing me real soon.",
+   "slide": "issues/max/12.jpg"
+  },
+  {
+   "q": "Are there any brands you'd want to partner with in the future?",
+   "a": "I couldn't pick just one, so I'll break it into three. A brand I've always wanted to work with is The Filthy Project. They inspired a lot of the brand in the early days. A brand I know and would like to work with is Convae. Me and my bro are always pushing each other to do better, and every time he steps up I know I've got to pop out. And a person I'd like to work with is Jim Legacy. His music inspired a lot of the clothes I made this past year, and I know we could make some real good work.",
+   "slide": "issues/max/14.jpg"
+  }
+ ],
  "rio": [
   {
    "q": "For anybody who doesn't know your name yet — who is Rio and what do you do?",

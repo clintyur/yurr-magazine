@@ -12,6 +12,9 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "issues")
 # posted = date it went up on @yurrmagazine (sort order, newest first)
 ISSUES = [
   # ---------------- VOL. 02 ----------------
+  dict(vol="02", number="020", slug="max", name="Max", handle="max.a_mil", posted="2026-12-07", date="Dec '26",
+       tagline="Founder of Wasted Youth Crew. Upcycled 1 of 1's, films, and a kickball game for the community.",
+       src=[f"{V2}/yurr_max_issue020_final"]),
   dict(vol="02", number="019", slug="rio", name="Rio", handle="dior333rio", posted="2026-10-16", date="Oct '26",
        tagline="From a Texas backyard to New York Fashion Week.", src=[f"{DL}/yurr_issue_019"]),
   dict(vol="02", number="016", slug="sara", name="Sara", handle="sara.kolli", posted="2026-07-05", date="July '26",

@@ -1,6 +1,35 @@
 window.YURR_ISSUES = [
  {
   "vol": "02",
+  "number": "020",
+  "slug": "max",
+  "name": "Max",
+  "handle": "max.a_mil",
+  "posted": "2026-12-07",
+  "date": "Dec '26",
+  "tagline": "Founder of Wasted Youth Crew. Upcycled 1 of 1's, films, and a kickball game for the community.",
+  "slides": [
+   "issues/max/01.jpg",
+   "issues/max/02.jpg",
+   "issues/max/03.jpg",
+   "issues/max/04.jpg",
+   "issues/max/05.jpg",
+   "issues/max/06.jpg",
+   "issues/max/07.jpg",
+   "issues/max/08.jpg",
+   "issues/max/09.jpg",
+   "issues/max/10.jpg",
+   "issues/max/11.jpg",
+   "issues/max/12.jpg",
+   "issues/max/13.jpg",
+   "issues/max/14.jpg",
+   "issues/max/15.jpg",
+   "issues/max/16.jpg"
+  ],
+  "v": "95a7f3"
+ },
+ {
+  "vol": "02",
   "number": "019",
   "slug": "rio",
   "name": "Rio",
